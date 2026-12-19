@@ -56,7 +56,7 @@ class Tester:
         datapoint = self.data[i]
         value = self.predictor(datapoint)
         guess = self.post_process(value)
-        truth = datapoint.price
+        truth = float(datapoint["completion"])
         error = abs(guess - truth)
         color = self.color_for(error, truth)
         title = datapoint.title if len(datapoint.title) <= 40 else datapoint.title[:40] + "..."
